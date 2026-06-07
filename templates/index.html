@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hospital AI Assistant</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<script>
+const chatArea = document.querySelector('.chat-area');
+chatArea.scrollTop = chatArea.scrollHeight;
+</script>
+<body>
+
+<div class="container">
+
+    <div class="sidebar">
+        <h2>🏥 Hospital AI</h2>
+
+        <div class="sidebar-item">
+            New Chat
+        </div>
+
+        <div class="sidebar-item">
+            Chat History
+        </div>
+    </div>
+
+    <div class="main-content">
+
+        <div class="chat-header">
+            Hospital AI Assistant
+        </div>
+
+        <div class="chat-area">
+
+            {% for chat in chats %}
+
+            <div class="user-message">
+                <strong>You:</strong><br>
+                {{ chat[0] }}
+            </div>
+
+            <div class="ai-message">
+                <strong>AI Assistant:</strong><br>
+                {{ chat[1] }}
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+        <form method="POST" class="chat-form">
+
+            <input
+                type="text"
+                name="symptoms"
+                placeholder="Describe your symptoms..."
+                required
+            >
+
+            <button type="submit">
+                Send
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+</body>
+</html>
